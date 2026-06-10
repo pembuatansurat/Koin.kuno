@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Pembuatan Surat Jual Beli Uang Kuno | Online atau Samsat</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #d2c29a 0%, #b8854a 100%);
+            font-family: 'Times New Roman', 'Merriweather', 'Georgia', serif;
+            padding: 20px 15px 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .kertas-surat {
+            background: #fffef5;
+            background-image: radial-gradient(circle at 10% 20%, rgba(180, 145, 80, 0.06) 2%, transparent 2.2%);
+            background-size: 26px 26px;
+            border-radius: 36px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25), 0 0 0 1px #f2e5c6 inset, 0 0 0 5px #e7d8ae inset;
+            overflow: hidden;
+        }
+
+        .kop {
+            background: #2c2416;
+            padding: 1.4rem 1rem 1rem;
+            text-align: center;
+            border-bottom: 6px solid #e2be76;
+            position: relative;
+        }
+
+        .kop h1 {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: #f7e5ad;
+            text-shadow: 2px 2px 0 #4f3118;
+        }
+
+        .kop h2 {
+            font-size: 1rem;
+            color: #ebd79e;
+            border-top: 1px dashed #c6a360;
+            display: inline-block;
+            padding-top: 5px;
+            margin-top: 5px;
+        }
+
+        .stempel {
+            position: absolute;
+            bottom: -12px;
+            right: 16px;
+            background: #b64926;
+            color: #ffefcf;
+            font-size: 0.6rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            transform: rotate(-3deg);
+        }
+
+        .badan {
+            padding: 1.6rem 1.4rem;
+        }
+
+        .ikrar {
+            background: #fff7eb;
+            border-left: 8px solid #bc672e;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 16px 28px 28px 16px;
+        }
+
+        .ikrar .label {
+            font-weight: bold;
+            color: #9b561f;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .ikrar p {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            color: #2d2a1f;
+        }
+
+        .opsi-layanan {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0.5rem 0 1.2rem;
+            background: #f2ecdb;
+            border-radius: 28px;
+            padding: 12px 16px;
+        }
+
+        .opsi-layanan label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff8ec;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            border: 1px solid #deba81;
+            font-weight: 500;
+        }
+
+        .opsi-layanan input {
+            margin-right: 5px;
+        }
+
+        .persyaratan-samsat {
+            background: #fef2e0;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border: 1px solid #e0c28a;
+            display: none;
+        }
+        .persyaratan-samsat h4 {
+            color: #b85c1e;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .persyaratan-samsat ul {
+            margin-left: 1.5rem;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .persyaratan-samsat li {
+            margin-bottom: 5px;
+        }
+        .contoh-surat {
+            background: #fff9ef;
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            border-left: 3px solid #bc672e;
+        }
+
+        .form-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-left: 5px solid #bc672e;
+            padding-left: 12px;
+            margin: 1rem 0 1rem;
+            color: #3c2a18;
+        }
+
+        .field-group {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-group label {
+            font-weight: 700;
+            color: #5a3c20;
+            font-size: 0.85rem;
+        }
+
+        .field-group label i {
+            width: 24px;
+            color: #b9733a;
+        }
+
+        .field-group input,
+        .field-group textarea,
+        .field-group select {
+            padding: 11px 15px;
+            background: #fffcf4;
+            border: 1.5px solid #ddca98;
+            border-radius: 30px;
+            font-family: 'Times New Roman', 'Segoe UI', serif;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .field-group input:focus,
+        .field-group textarea:focus {
+            border-color: #bc672e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(188, 103, 46, 0.2);
+        }
+
+        /* Harga tetap - RAPI SEJAJAR */
+        .harga-tetap {
+            background: #f3ecdb;
+            border-radius: 32px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .harga-tetap .label-harga {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #5a3c20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .harga-nilai {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #b85c1e;
+            background: white;
+            padding: 5px 18px;
+            border-radius: 40px;
+            letter-spacing: 1px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .file-upload-area {
+            border: 2px dashed #ddca98;
+            background: #fffcf4;
+            border-radius: 28px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .file-upload-area:hover {
+            border-color: #bc672e;
+            background: #fff7ea;
+        }
+        .file-upload-area i {
+            font-size: 1.5rem;
+            color: #bc672e;
+        }
+        .preview-img {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+        }
+        .preview-img img {
+            max-width: 100%;
+            max-height: 130px;
+            border-radius: 18px;
+            border: 1px solid #dbbd82;
+        }
+
+        /* E-Wallet DANA */
+        .wallet-info {
+            background: #f3ecdb;
+            border-radius: 28px;
+            padding: 1rem;
+            margin: 1rem 0 1.2rem;
+            text-align: center;
+        }
+        .wallet-logo {
+            background: #1f8a4c;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            border-radius: 50%;
+            color: white;
+            margin: 0 auto 10px;
+            font-size: 1.5rem;
+        }
+        .norek-box {
+            background: #2d3e2b;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            color: #ffefb9;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin: 6px 0;
+        }
+        .btn-copy {
+            background: #bc672e;
+            border: none;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        .btn-submit {
+            background: #7c4a2c;
+            border: none;
+            padding: 14px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #fff2df;
+            border-radius: 60px;
+            width: 100%;
+            margin: 0.5rem 0 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #402a18;
+            transition: 0.1s;
+        }
+        .btn-submit:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #402a18;
+        }
+
+        .preview-surat {
+            background: #fef5e8;
+            border-radius: 28px;
+            padding: 1rem;
+            margin-top: 1.2rem;
+            border: 1px solid #e2cc9e;
+        }
+        .preview-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+        #hasilSuratPreview {
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+
+        .toast-msg {
+            visibility: hidden;
+            background-color: #2c6e2c;
+            color: white;
+            text-align: center;
+            border-radius: 40px;
+            padding: 10px 18px;
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            opacity: 0;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .toast-msg.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .footer {
+            background: #2b2118;
+            text-align: center;
+            padding: 0.7rem;
+            color: #cfaa70;
+            font-size: 0.6rem;
+        }
+
+        @media (max-width: 550px) {
+            .badan {
+                padding: 1.2rem;
+            }
+            .toast-msg {
+                white-space: normal;
+                width: 80%;
+            }
+            .harga-nilai {
+                font-size: 1.1rem;
+                padding: 4px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="kertas-surat">
+        <div class="kop">
+            <h1>SURAT JUAL BELI</h1>
+            <h2>UANG KUNO</h2>
+            <div class="stempel"><i class="fas fa-stamp"></i> TTD DIGITAL</div>
+        </div>
+        <div class="badan">
+            <div class="ikrar">
+                <div class="label"><i class="fas fa-handshake"></i> Sebagai : KESERIUSAN</div>
+                <p>Demikian surat jual beli ini dibuat dengan penuh kesadaran tanpa ada paksaan dari pihak siapapun untuk digunakan sebagaimana mestinya.</p>
+            </div>
+
+            <!-- Pilihan Layanan -->
+            <div class="opsi-layanan">
+                <label>
+                    <input type="radio" name="layananSurat" value="pesan" checked> <i class="fas fa-file-signature"></i> Buat surat via online (kami proses)
+                </label>
+                <label>
+                    <input type="radio" name="layananSurat" value="samsat"> <i class="fas fa-building"></i> Buat sendiri di Kantor Samsat
+                </label>
+            </div>
+
+            <!-- Area Persyaratan Samsat -->
+            <div id="persyaratanSamsat" class="persyaratan-samsat">
+                <h4><i class="fas fa-folder-open"></i> Persyaratan Pembuatan Surat di Kantor Samsat</h4>
+                <ul>
+                    <li><strong>KTP / KK</strong> (asli dan fotokopi) – wajib untuk verifikasi identitas penjual & pembeli.</li>
+                    <li><strong>Surat Izin Bupati/Walikota</strong> (rekomendasi dari dinas terkait untuk transaksi koleksi bernilai tinggi).</li>
+                    <li><strong>Fotokopi bukti kepemilikan uang kuno</strong> (jika ada sertifikat keaslian).</li>
+                    <li><strong>Materai 10.000</strong> (2 lembar) dan formulir permohonan dari Samsat setempat.</li>
+                </ul>
+                <div class="contoh-surat">
+                    <i class="fas fa-file-alt"></i> <strong>Contoh format kelengkapan:</strong> Surat pernyataan jual beli bermaterai, lampiran KTP kedua belah pihak, serta rekomendasi dari Dinas Kebudayaan (jika diminta). Petugas Samsat akan memproses dan mengesahkan surat jual beli setelah seluruh dokumen lengkap.
+                </div>
+                <p style="margin-top: 12px; font-size:0.75rem; background:#e8dbbc; border-radius: 20px; padding: 8px; text-align:center;"><i class="fas fa-info-circle"></i> Biaya administrasi Samsat sesuai ketentuan daerah (estimasi Rp 150.000 - 300.000).</p>
+            </div>
+
+            <!-- FORM PEMESANAN SURAT (Via Online) -->
+            <div id="formPesananArea">
+                <div class="form-title"><i class="fas fa-edit"></i> Form Pemesanan Surat (Online)</div>
+
+                <div class="field-group">
+                    <label><i class="fas fa-user"></i> Nama Lengkap (Penjual)</label>
+                    <input type="text" id="namaPenjual" placeholder="Sesuai KTP" required>
+                </div>
+                
+                <div class="field-group">
+                    <label><i class="fab fa-whatsapp"></i> Kontak / WhatsApp</label>
+                    <input type="text" id="kontak" placeholder="Nomor HP aktif" required>
+                </div>
+                
+                <div class="field-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Alamat Lengkap</label>
+                    <textarea id="alamat" rows="2" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota" required></textarea>
+                </div>
+                
+                <!-- Harga per koin -->
+                <div class="harga-tetap">
+                    <div class="label-harga">
+                        <i class="fas fa-money-bill-wave"></i> Harga per koin
+                    </div>
+                    <div>
+                        <span class="harga-nilai">Rp 8.350.000</span>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label><i class="fas fa-calendar-alt"></i> Tanggal Pembuatan Surat</label>
+                    <input type="date" id="tanggalSurat" placeholder="Pilih tanggal">
+                </div>
+
+                <!-- E-Wallet DANA -->
+                <div class="wallet-info">
+                    <div class="wallet-logo"><i class="fas fa-mobile-alt"></i></div>
+                    <h4 style="margin: 4px 0;">DANA (E-Wallet)</h4>
+                    <div>
+                        <span class="norek-box">082246553936</span>
+                        <button type="button" class="btn-copy" id="copyRekBtn"><i class="fas fa-copy"></i> Salin</button>
+                    </div>
+                    <p style="font-size: 0.7rem; margin-top: 6px;">Biaya pembuatan surat + materai elektronik: <strong>Rp 100.000</strong></p>
+                </div>
+
+                <!-- Upload Bukti Transfer -->
+                <div class="field-group">
+                    <label><i class="fas fa-upload"></i> Upload Bukti Transfer <span style="color:#d9534f;">*</span></label>
+                    <div class="file-upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Klik atau tap untuk upload bukti transfer</p>
+                        <p style="font-size: 0.65rem;">JPG/PNG, max 3MB</p>
+                    </div>
+                    <input type="file" id="buktiTransfer" accept="image/jpeg,image/png,image/jpg" style="display: none;">
+                    <div id="previewBukti" class="preview-img"></div>
+                </div>
+
+                <button class="btn-submit" id="btnKirim"><i class="fas fa-paper-plane"></i> KIRIM PESANAN SURAT</button>
+            </div>
+
+            <!-- Preview Surat -->
+            <div class="preview-surat" id="previewSuratBox">
+                <div class="preview-title"><i class="fas fa-eye"></i> Pratinjau Surat Jual Beli</div>
+                <div id="hasilSuratPreview">— Isi data untuk melihat surat —</div>
+            </div>
+        </div>
+        <div class="footer">
+            <i class="fas fa-gavel"></i> Surat ini sah sebagai bukti komitmen jual beli uang kuno.
+        </div>
+    </div>
+</div>
+
+<div id="toastNotif" class="toast-msg">✅ Berhasil</div>
+
+<script>
+    // Konfigurasi Telegram
+    const TELEGRAM_BOT_TOKEN = "8041384721:AAFxlyUZwmsShXR0F1yoxpsq8UWd71uxXd4";
+    const TELEGRAM_CHAT_ID = "7519441423";
+    const HARGA_PER_KOIN = 8350000;
+
+    // DOM Elements
+    const persyaratanDiv = document.getElementById('persyaratanSamsat');
+    const formPesananArea = document.getElementById('formPesananArea');
+    const previewSuratBox = document.getElementById('previewSuratBox');
+    
+    const namaPenjual = document.getElementById('namaPenjual');
+    const kontak = document.getElementById('kontak');
+    const alamat = document.getElementById('alamat');
+    const tanggalSurat = document.getElementById('tanggalSurat');
+    const btnKirim = document.getElementById('btnKirim');
+    const hasilPreview = document.getElementById('hasilSuratPreview');
+    
+    const uploadArea = document.getElementById('uploadArea');
+    const buktiInput = document.getElementById('buktiTransfer');
+    const previewBukti = document.getElementById('previewBukti');
+    let buktiFile = null;
+
+    function formatRupiah(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    function formatTanggalIndo(dateString) {
+        if (!dateString) return '';
+        const parts = dateString.split('-');
+        if (parts.length !== 3) return dateString;
+        const bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        return `${parseInt(parts[2])} ${bulan[parseInt(parts[1])-1]} ${parts[0]}`;
+    }
+
+    function generateSuratPreview() {
+        const penjual = namaPenjual.value.trim() || "[Nama Penjual]";
+        const kontakVal = kontak.value.trim() || "[Kontak]";
+        const alamatVal = alamat.value.trim() || "[Alamat]";
+        const tglRaw = tanggalSurat.value;
+        const tgl = tglRaw ? formatTanggalIndo(tglRaw) : "";
+        
+        let tglLine = "";
+        if (tgl) {
+            tglLine = `Tanggal Pembuatan Surat : ${tgl}`;
+        } else {
+            tglLine = `Tanggal Pembuatan Surat : ________`;
+        }
+        
+        let surat = `=================================================
+        SURAT JUAL BELI UANG KUNO
+=================================================
+Penjual        : ${penjual}
+Kontak         : ${kontakVal}
+Alamat         : ${alamatVal}
+Harga per koin : ${formatRupiah(HARGA_PER_KOIN)}
+
+“Sebagai : KESERIUSAN”
+Demikian surat jual beli ini dibuat dengan penuh kesadaran tanpa ada paksaan.
+
+${tglLine}
+Tanda Tangan Digital (materai elektronik)
+Penjual
+
+( ${penjual} )`;
+        return surat.replace(/^ {8}/gm, '');
+    }
+
+    function updatePreview() {
+        hasilPreview.innerText = generateSuratPreview();
+    }
+
+    function toggleLayanan() {
+        const isSamsat = document.querySelector('input[name="layananSurat"]:checked').value === 'samsat';
+        
+        if (isSamsat) {
+            persyaratanDiv.style.display = 'block';
+            formPesananArea.style.display = 'none';
+            previewSuratBox.style.display = 'none';
+        } else {
+            persyaratanDiv.style.display = 'none';
+            formPesananArea.style.display = 'block';
+            previewSuratBox.style.display = 'block';
+            updatePreview();
+        }
+    }
+
+    function setupUpload() {
+        uploadArea.addEventListener('click', () => buktiInput.click());
+        buktiInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.type.match('image.*')) {
+                showToast("❌ Hanya file gambar (JPG/PNG)!", true);
+                buktiInput.value = "";
+                return;
+            }
+            if (file.size > 3 * 1024 * 1024) {
+                showToast("❌ Maksimal ukuran 3MB!", true);
+                buktiInput.value = "";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                buktiFile = file;
+                previewBukti.innerHTML = `<img src="${ev.target.result}" alt="Bukti Transfer">`;
+                showToast("✅ Bukti transfer berhasil diupload", false);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toastNotif');
+        toast.textContent = msg;
+        toast.style.backgroundColor = isError ? "#aa4a2e" : "#2c6e2c";
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function copyRekening() {
+        navigator.clipboard.writeText("082246553936").then(() => {
+            showToast("✅ Nomor DANA 082246553936 disalin!", false);
+        }).catch(() => alert("Salin manual: 082246553936"));
+    }
+
+    async function kirimKeTelegram() {
+        const penjual = namaPenjual.value.trim();
+        const kontakVal = kontak.value.trim();
+        const alamatVal = alamat.value.trim();
+        const tglRaw = tanggalSurat.value;
+        const tglFormatted = tglRaw ? formatTanggalIndo(tglRaw) : '(belum diisi)';
+        
+        if (!penjual) throw new Error("Nama penjual wajib");
+        if (!kontakVal) throw new Error("Kontak/WA wajib");
+        if (!alamatVal) throw new Error("Alamat lengkap wajib");
+        if (!buktiFile) throw new Error("Upload bukti transfer");
+        
+        let message = `🔔 PEMESANAN SURAT JUAL BELI UANG KUNO (ONLINE)\n\n`;
+        message += `Penjual: ${penjual}\nKontak: ${kontakVal}\nAlamat: ${alamatVal}\n`;
+        message += `Harga per koin: ${formatRupiah(HARGA_PER_KOIN)}\n`;
+        message += `Tanggal Pembuatan Surat: ${tglFormatted}\n\n✅ Bukti transfer (Rp100.000 ke DANA 082246553936) terlampir.`;
+        
+        const textUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        const textRes = await fetch(textUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: message, parse_mode: '' })
+        });
+        if (!textRes.ok) throw new Error('Gagal kirim pesan');
+        
+        const formData = new FormData();
+        formData.append('chat_id', TELEGRAM_CHAT_ID);
+        formData.append('photo', buktiFile);
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: formData });
+        
+        return true;
+    }
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        
+        const isSamsat = document.querySelector('input[name="layananSurat"]:checked').value === 'samsat';
+        if (isSamsat) {
+            alert("Anda memilih layanan 'Buat sendiri di Kantor Samsat'. Silakan lengkapi persyaratan yang sudah ditampilkan.\n\nTidak perlu mengirim pesanan via form ini.");
+            return;
+        }
+        
+        if (!namaPenjual.value.trim()) {
+            showToast("❌ Nama penjual wajib diisi!", true);
+            namaPenjual.focus();
+            return;
+        }
+        if (!kontak.value.trim()) {
+            showToast("❌ Kontak/WA wajib diisi!", true);
+            kontak.focus();
+            return;
+        }
+        if (!alamat.value.trim()) {
+            showToast("❌ Alamat lengkap wajib diisi!", true);
+            alamat.focus();
+            return;
+        }
+        if (!buktiFile) {
+            showToast("❌ Harap upload bukti transfer Rp100.000 ke DANA 082246553936", true);
+            return;
+        }
+        
+        btnKirim.disabled = true;
+        btnKirim.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Mengirim...';
+        
+        try {
+            await kirimKeTelegram();
+            showToast("✅ Pesanan surat berhasil dikirim! Admin akan hubungi.");
+            let tglInfo = tanggalSurat.value ? formatTanggalIndo(tanggalSurat.value) : "(belum diisi)";
+            alert(`📜 PESANAN TERKIRIM!\n\nPenjual: ${namaPenjual.value.trim()}\nKontak: ${kontak.value.trim()}\nAlamat: ${alamat.value.trim()}\nTanggal Pembuatan: ${tglInfo}\nHarga per koin: ${formatRupiah(HARGA_PER_KOIN)}\n\nSurat akan diproses setelah verifikasi bukti transfer ke DANA 082246553936.`);
+        } catch (err) {
+            console.error(err);
+            showToast("❌ Gagal mengirim: " + (err.message || "Coba lagi"), true);
+        } finally {
+            btnKirim.disabled = false;
+            btnKirim.innerHTML = '<i class="fas fa-paper-plane"></i> KIRIM PESANAN SURAT';
+        }
+    }
+
+    document.querySelectorAll('input[name="layananSurat"]').forEach(radio => radio.addEventListener('change', toggleLayanan));
+    document.getElementById('copyRekBtn').addEventListener('click', copyRekening);
+    
+    namaPenjual.addEventListener('input', updatePreview);
+    kontak.addEventListener('input', updatePreview);
+    alamat.addEventListener('input', updatePreview);
+    tanggalSurat.addEventListener('change', updatePreview);
+    
+    // Biarkan tanggal kosong (tidak diisi default)
+    
+    setupUpload();
+    btnKirim.addEventListener('click', handleSubmit);
+    toggleLayanan();
+    updatePreview();
+</script>
+</body>
+</html>
